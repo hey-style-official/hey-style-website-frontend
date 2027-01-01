@@ -596,6 +596,13 @@ function App() {
         }, 100);
     };
 
+    // /app forwards Android phones to Google Play and shows desktop a QR code and
+    // iPhone a waitlist (the iOS app isn't live yet). Salons use /partner.
+    const openAppPage = () => {
+        setMobileMenuOpen(false);
+        window.location.href = '/app?s=website';
+    };
+
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -801,12 +808,12 @@ function App() {
                         ))}
                     </div>
 
-                    {/* Desktop: Get Early Access */}
+                    {/* Desktop: Get the App (/app sends phones to their store) */}
                     <MagneticButton
-                        onClick={() => scrollToSection('contact')}
+                        onClick={openAppPage}
                         className="hidden md:inline-flex text-sm font-medium px-5 py-2.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-white hover:bg-primary/20 hover:border-primary/30 transition-all duration-300"
                     >
-                        Get Early Access
+                        Get the App
                     </MagneticButton>
 
                     {/* Mobile: Hamburger */}
@@ -843,10 +850,10 @@ function App() {
                                     </button>
                                 ))}
                                 <button
-                                    onClick={() => scrollToSection('contact')}
+                                    onClick={openAppPage}
                                     className="block w-full text-left text-base text-primary font-medium px-4 py-3 rounded-xl hover:bg-primary/10 transition-all"
                                 >
-                                    Get Early Access
+                                    Get the App
                                 </button>
                             </div>
                         </motion.div>
@@ -1050,7 +1057,7 @@ function App() {
                                 className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
                             >
                                 <MagneticButton
-                                    onClick={() => scrollToSection('contact')}
+                                    onClick={openAppPage}
                                     className="group flex items-center justify-center gap-3 bg-gradient-to-r from-primary to-purple-400 text-white font-semibold rounded-full text-base px-8 py-4 transition-all hover:shadow-[0_0_40px_rgba(142,110,232,0.3)]"
                                 >
                                     <Smartphone size={18} />
@@ -1374,7 +1381,7 @@ function App() {
 
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                     <MagneticButton
-                                        onClick={() => scrollToSection('contact')}
+                                        onClick={openAppPage}
                                         className="group flex items-center justify-center gap-3 bg-white text-black font-semibold rounded-full text-base px-8 py-4 transition-all hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]"
                                     >
                                         Get Started Free
@@ -1486,9 +1493,15 @@ function App() {
                         <div>
                             <h4 className="text-base font-semibold mb-4 text-gray-300">Product</h4>
                             <ul className="space-y-2.5">
-                                {['Features', 'Pricing', 'For Salons', 'For Stylists'].map((item) => (
-                                    <li key={item}>
-                                        <a href="#" className="text-base text-gray-500 hover:text-white transition-colors">{item}</a>
+                                {[
+                                    { label: 'Get the App', href: '/app' },
+                                    { label: 'Features', href: '#' },
+                                    { label: 'Pricing', href: '#' },
+                                    { label: 'For Salons', href: '/partner' },
+                                    { label: 'For Stylists', href: '#' },
+                                ].map(({ label, href }) => (
+                                    <li key={label}>
+                                        <a href={href} className="text-base text-gray-500 hover:text-white transition-colors">{label}</a>
                                     </li>
                                 ))}
                             </ul>

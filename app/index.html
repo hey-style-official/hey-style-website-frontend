@@ -18,17 +18,17 @@
 
   <link rel="canonical" href="https://heystyle.in/app" />
   <meta name="description"
-    content="Download the HeyStyle app and book salon appointments without the wait. Launching soon — leave your number and we'll tell you the moment it's live." />
-  <!-- Held out of search while this is a thin holding page. Switch to "index, follow"
-       (and add /app to public/sitemap.xml) once it becomes a real download page. -->
-  <meta name="robots" content="noindex, follow" />
+    content="Download the HeyStyle app and book salon appointments without the wait. Get it on Google Play; the iPhone app is coming soon." />
+  <!-- A real download page now (Google Play is live), so it is indexed and in
+       public/sitemap.xml. -->
+  <meta name="robots" content="index, follow" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heystyle.in/app" />
   <meta property="og:site_name" content="HeyStyle" />
   <meta property="og:title" content="Get the HeyStyle App" />
   <meta property="og:description"
-    content="Book salon appointments without the wait. Launching soon — be the first to know." />
+    content="Book salon appointments without the wait. Get it on Google Play; iPhone coming soon." />
   <meta property="og:image" content="https://heystyle.in/og-image.jpg" />
   <meta property="og:locale" content="en_IN" />
 
@@ -46,8 +46,8 @@
     // destination ever needs to change.
     // ---------------------------------------------------------------------
     var STORE_LINKS = {
-      android: '', // the customer app — not com.heystyle.app, that is the partner app
-      ios: ''      // e.g. 'https://apps.apple.com/in/app/heystyle/id0000000000'
+      android: 'https://play.google.com/store/apps/details?id=com.heystyle.user', // the customer app (com.heystyle.user) — not com.heystyle.admin, that is the partner app
+      ios: ''      // not live yet; e.g. 'https://apps.apple.com/in/app/heystyle/id0000000000'
     };
 
     (function () {
@@ -56,6 +56,8 @@
       var isIOS = /iPad|iPhone|iPod/.test(ua) ||
         (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
       var target = isIOS ? STORE_LINKS.ios : (/Android/.test(ua) ? STORE_LINKS.android : '');
+      // Lets the CSS hide the Play button and QR on iPhone before first paint.
+      if (isIOS) document.documentElement.classList.add('is-ios');
 
       if (!target) return; // Desktop, or that store isn't live yet — show the page.
 
@@ -300,6 +302,96 @@
       text-underline-offset: 2px;
     }
 
+    /* Store buttons. Android phones never see this page: they are forwarded to
+       Google Play by the STORE_LINKS script in <head>. */
+    .stores {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 0.9rem;
+      background: #FFFFFF;
+      color: #000000;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:hover {
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(142, 110, 232, 0.35);
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    .play-btn svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex: none;
+    }
+
+    .play-btn small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      line-height: 1.1;
+      color: #374151;
+    }
+
+    /* QR for desktop visitors: scan it with a phone and the phone is sent to its
+       own store. Hidden on touch screens, where it is of no use. */
+    .qr-card {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .qr-card img {
+      width: 180px;
+      height: 180px;
+      border-radius: 1rem;
+      background: #FFFFFF;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+      .qr-card {
+        display: flex;
+      }
+    }
+
+    .ios-note {
+      width: 100%;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .ios-note strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* On an iPhone the Play button and QR are no use: lead with the waitlist. */
+    html.is-ios .play-btn,
+    html.is-ios .qr-card {
+      display: none;
+    }
+
     /* Wrong-audience escape hatch: the two QR codes look alike in the wild. */
     .switch {
       margin-top: 2rem;
@@ -407,12 +499,25 @@
       <img class="wordmark" src="/HeyStyle_White.svg" alt="HeyStyle" width="97" height="96" />
     </a>
 
-    <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Launching soon</span>
+    <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Now on Google Play</span>
 
     <h1>Book salons <em>without the wait</em></h1>
     <p class="lede">
-      The HeyStyle app is almost ready. Drop your number and we'll message you the moment it's live.
+      Find salons near you, pick a slot and pay at the salon. Get the HeyStyle app on Google Play.
     </p>
+
+    <div class="stores">
+      <a class="play-btn" id="play-link" href="https://play.google.com/store/apps/details?id=com.heystyle.user" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 22.2 13.4 12l3.4 3.4L5.2 22a1.6 1.6 0 0 1-1.6.2z"/><path fill="#EA4335" d="M3.6 1.8c.5-.2 1.1-.2 1.6.2l11.6 6.6-3.4 3.4z"/></svg>
+        <span><small>GET IT ON</small>Google Play</span>
+      </a>
+      <div class="qr-card">
+        <img src="/qr/heystyle-customer-qr.svg" alt="QR code that opens the HeyStyle app on your phone" width="180" height="180" loading="lazy" />
+        <span>Scan with your phone to download</span>
+      </div>
+    </div>
+
+    <p class="ios-note"><strong>On iPhone?</strong> The App Store version is coming soon. Leave your number and we'll message you when it's live.</p>
 
     <form id="notify-form" novalidate>
       <div class="field">
@@ -425,10 +530,10 @@
         <label for="name">Name <span style="color:#4B5563">(optional)</span></label>
         <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" />
       </div>
-      <button type="submit" id="submit-btn">Notify me at launch</button>
+      <button type="submit" id="submit-btn">Notify me when it's on iPhone</button>
       <p class="fine-print">
         By sharing your number you agree that HeyStyle may contact you by call, SMS or WhatsApp about
-        the launch of the HeyStyle app. We will not use it for anything else, and you can ask us
+        the iPhone launch of the HeyStyle app. We will not use it for anything else, and you can ask us
         to remove it at any time by mailing
         <a href="mailto:officialheystyle@gmail.com">officialheystyle@gmail.com</a>.
         See our <a href="/privacy-policy">Privacy Policy</a>.
@@ -442,10 +547,10 @@
         </svg>
       </div>
       <h2>You're on the list</h2>
-      <p>We'll message you as soon as the HeyStyle app goes live.</p>
+      <p>We'll message you as soon as the HeyStyle app is on the App Store.</p>
     </div>
 
-    <p class="switch">Run a salon? <a href="/partner">Get HeyStyle for Business &rarr;</a></p>
+    <p class="switch">Run a salon? <a href="/partner">Get HeyStyle Partner &rarr;</a></p>
   </main>
 
   <footer>
@@ -467,6 +572,11 @@
     // ?s= tags which QR code the scan came from — /app?s=counter-card,
     // /app?s=poster-a — so the sheet shows what's actually pulling people in.
     var source = new URLSearchParams(location.search).get('s') || 'direct';
+
+    // One source of truth for the listing: STORE_LINKS in <head>. The static href
+    // is only a no-JS fallback (the test checks the two match).
+    document.getElementById('play-link').href =
+      STORE_LINKS.android + '&referrer=' + encodeURIComponent('utm_source=' + source);
 
     var form = document.getElementById('notify-form');
     var phoneInput = document.getElementById('phone');
@@ -514,7 +624,7 @@
           name: document.getElementById('name').value.trim(),
           email: '',
           phone: digits,
-          message: 'Customer app launch waitlist (source: ' + source + ')'
+          message: 'Customer iPhone app waitlist (source: ' + source + ')'
         }),
         mode: 'no-cors'
       }).then(function () {
@@ -527,7 +637,7 @@
           ? 'That took too long. Check your connection and try again.'
           : 'Something went wrong. Please try again.');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Notify me at launch';
+        submitBtn.textContent = 'Notify me when it\'s on iPhone';
       });
     });
   </script>

@@ -5,8 +5,8 @@ identical side by side, so label anything you send to a printer.
 
 | Codes | Points at | Audience | App |
 |---|---|---|---|
-| `heystyle-partner-qr-*` | https://heystyle.in/partner | Salon owners and staff | HeyStyle for Business (`com.heystyle.app`) |
-| `heystyle-customer-qr-*` | https://heystyle.in/app | People booking appointments | Customer app (not yet built) |
+| `heystyle-partner-qr-*` | https://heystyle.in/partner | Salon owners and staff | HeyStyle Partner (`com.heystyle.admin`, on Google Play) |
+| `heystyle-customer-qr-*` | https://heystyle.in/app | People booking appointments | HeyStyle (`com.heystyle.user`, on Google Play) |
 
 Those URLs never change. When an app ships, fill in `STORE_LINKS` at the top of the
 matching page — [`partner/index.html`](../../partner/index.html) or
