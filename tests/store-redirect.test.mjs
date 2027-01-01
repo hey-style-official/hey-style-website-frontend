@@ -17,27 +17,30 @@ const redirectFor = (page, device, search = '') => {
   const html = readFileSync(new URL(`../${page}/index.html`, import.meta.url), 'utf8');
   const script = html.match(/<script>([\s\S]*?STORE_LINKS[\s\S]*?)<\/script>/)[1];
   let target = null;
+  const classes = new Set();
   const [userAgent, maxTouchPoints] = UA[device];
-  new Function('navigator', 'location', script)(
+  const document = { documentElement: { classList: { add: (c) => classes.add(c) } } };
+  new Function('navigator', 'location', 'document', script)(
     { userAgent, maxTouchPoints },
     { search, replace: (url) => { target = url; } },
+    document,
   );
-  return target;
+  return { target, isIOS: classes.has('is-ios') };
 };
 
 const PLAY = 'https://play.google.com/store/apps/details?id=';
 
 test('Android goes to the customer app from /app', () => {
-  assert.equal(redirectFor('app', 'android'), `${PLAY}com.heystyle.user`);
+  assert.equal(redirectFor('app', 'android').target, `${PLAY}com.heystyle.user`);
 });
 
 test('Android goes to the partner app from /partner', () => {
-  assert.equal(redirectFor('partner', 'android'), `${PLAY}com.heystyle.admin`);
+  assert.equal(redirectFor('partner', 'android').target, `${PLAY}com.heystyle.admin`);
 });
 
 test('the ?s= source tag reaches Play Store install referrer', () => {
   assert.equal(
-    redirectFor('app', 'android', '?s=website'),
+    redirectFor('app', 'android', '?s=website').target,
     `${PLAY}com.heystyle.user&referrer=utm_source%3Dwebsite`,
   );
 });
@@ -45,7 +48,19 @@ test('the ?s= source tag reaches Play Store install referrer', () => {
 for (const page of ['app', 'partner']) {
   for (const device of ['iphone', 'ipad', 'desktop']) {
     test(`${device} stays on /${page} (no App Store link yet; desktop sees the QR)`, () => {
-      assert.equal(redirectFor(page, device), null);
+      const { target, isIOS } = redirectFor(page, device);
+      assert.equal(target, null);
+      // iPhone/iPad get the class that hides the Play button and QR.
+      assert.equal(isIOS, device !== 'desktop');
     });
   }
+}
+
+for (const page of ['app', 'partner']) {
+  test(`/${page}: the Google Play button's fallback href matches STORE_LINKS`, () => {
+    const html = readFileSync(new URL(`../${page}/index.html`, import.meta.url), 'utf8');
+    const storeLink = html.match(/android: '([^']+)'/)[1];
+    const buttonHref = html.match(/id="play-link" href="([^"]+)"/)[1];
+    assert.equal(buttonHref, storeLink);
+  });
 }
