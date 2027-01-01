@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/favicon/site.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get HeyStyle for Business</title>
+  <title>Get HeyStyle Partner</title>
   <meta name="theme-color" content="#7C3AED" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 
   <link rel="canonical" href="https://heystyle.in/partner" />
   <meta name="description"
-    content="HeyStyle for Business — take bookings, manage staff and fill empty chairs. Launching soon for salon partners. Leave your number and we'll tell you the moment it's live." />
+    content="HeyStyle Partner — take bookings, manage staff and fill empty chairs. Get it on Google Play; the iPhone app is coming soon." />
   <!-- Held out of search while this is a thin holding page. Switch to "index, follow"
        (and add /app to public/sitemap.xml) once it becomes a real download page. -->
   <meta name="robots" content="noindex, follow" />
@@ -26,9 +26,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heystyle.in/partner" />
   <meta property="og:site_name" content="HeyStyle" />
-  <meta property="og:title" content="Get HeyStyle for Business" />
+  <meta property="og:title" content="Get HeyStyle Partner" />
   <meta property="og:description"
-    content="Take bookings, manage staff and fill empty chairs. Launching soon for salon partners." />
+    content="Take bookings, manage staff and fill empty chairs. Get HeyStyle Partner on Google Play; iPhone coming soon." />
   <meta property="og:image" content="https://heystyle.in/og-image.jpg" />
   <meta property="og:locale" content="en_IN" />
 
@@ -46,8 +46,8 @@
     // destination ever needs to change.
     // ---------------------------------------------------------------------
     var STORE_LINKS = {
-      android: '', // the partner app: 'https://play.google.com/store/apps/details?id=com.heystyle.app'
-      ios: ''      // e.g. 'https://apps.apple.com/in/app/heystyle/id0000000000'
+      android: 'https://play.google.com/store/apps/details?id=com.heystyle.admin', // the partner app (com.heystyle.admin) — not com.heystyle.user, that is the customer app
+      ios: ''      // not live yet; e.g. 'https://apps.apple.com/in/app/heystyle/id0000000000'
     };
 
     (function () {
@@ -300,6 +300,96 @@
       text-underline-offset: 2px;
     }
 
+    /* Store buttons. Android phones never see this page: they are forwarded to
+       Google Play by the STORE_LINKS script in <head>. */
+    .stores {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 0.9rem;
+      background: #FFFFFF;
+      color: #000000;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:hover {
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(142, 110, 232, 0.35);
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    .play-btn svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex: none;
+    }
+
+    .play-btn small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      line-height: 1.1;
+      color: #374151;
+    }
+
+    /* QR for desktop visitors: scan it with a phone and the phone is sent to its
+       own store. Hidden on touch screens, where it is of no use. */
+    .qr-card {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .qr-card img {
+      width: 180px;
+      height: 180px;
+      border-radius: 1rem;
+      background: #FFFFFF;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+      .qr-card {
+        display: flex;
+      }
+    }
+
+    .ios-note {
+      width: 100%;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .ios-note strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* On an iPhone the Play button and QR are no use: lead with the waitlist. */
+    body.is-ios .play-btn,
+    body.is-ios .qr-card {
+      display: none;
+    }
+
     /* Wrong-audience escape hatch: the two QR codes look alike in the wild. */
     .switch {
       margin-top: 2rem;
@@ -407,13 +497,25 @@
       <img class="wordmark" src="/HeyStyle_White.svg" alt="HeyStyle" width="97" height="96" />
     </a>
 
-    <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Launching soon</span>
+    <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Now on Google Play</span>
 
     <h1>Fill every <em>empty chair</em></h1>
     <p class="lede">
-      HeyStyle for Business is almost ready — take bookings, manage your staff and stop losing
-      walk-ins to the phone. Drop your number and we'll message you the moment it's live.
+      Take bookings, add walk-ins, manage your staff and services. Get HeyStyle Partner on Google Play.
     </p>
+
+    <div class="stores">
+      <a class="play-btn" id="play-link" href="https://play.google.com/store/apps/details?id=com.heystyle.admin" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 22.2 13.4 12l3.4 3.4L5.2 22a1.6 1.6 0 0 1-1.6.2z"/><path fill="#EA4335" d="M3.6 1.8c.5-.2 1.1-.2 1.6.2l11.6 6.6-3.4 3.4z"/></svg>
+        <span><small>GET IT ON</small>Google Play</span>
+      </a>
+      <div class="qr-card">
+        <img src="/qr/heystyle-partner-qr.svg" alt="QR code that opens HeyStyle Partner on your phone" width="180" height="180" loading="lazy" />
+        <span>Scan with your phone to download</span>
+      </div>
+    </div>
+
+    <p class="ios-note"><strong>On iPhone?</strong> The App Store version is coming soon. Leave your number and we'll message you when it's live.</p>
 
     <form id="notify-form" novalidate>
       <div class="field">
@@ -426,10 +528,10 @@
         <label for="name">Salon name <span style="color:#4B5563">(optional)</span></label>
         <input id="name" name="name" type="text" autocomplete="organization" placeholder="Your salon's name" />
       </div>
-      <button type="submit" id="submit-btn">Notify me at launch</button>
+      <button type="submit" id="submit-btn">Notify me when it's on iPhone</button>
       <p class="fine-print">
         By sharing your number you agree that HeyStyle may contact you by call, SMS or WhatsApp about
-        the launch of HeyStyle for Business. We will not use it for anything else, and you can ask us
+        the iPhone launch of HeyStyle Partner. We will not use it for anything else, and you can ask us
         to remove it at any time by mailing
         <a href="mailto:officialheystyle@gmail.com">officialheystyle@gmail.com</a>.
         See our <a href="/privacy-policy">Privacy Policy</a>.
@@ -443,7 +545,7 @@
         </svg>
       </div>
       <h2>You're on the list</h2>
-      <p>We'll message you as soon as HeyStyle for Business goes live.</p>
+      <p>We'll message you as soon as HeyStyle Partner is on the App Store.</p>
     </div>
 
     <p class="switch">Looking to book an appointment? <a href="/app">Get the HeyStyle app &rarr;</a></p>
@@ -459,6 +561,12 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Same check as the STORE_LINKS redirect in <head> (iPadOS 13+ reports a Mac).
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+      document.body.classList.add('is-ios');
+    }
 
     // Same endpoint and payload shape as the contact form on the main site, so
     // waitlist signups land as rows in the existing Google Sheet.
@@ -515,7 +623,7 @@
           name: document.getElementById('name').value.trim(),
           email: '',
           phone: digits,
-          message: 'Partner app launch waitlist (source: ' + source + ')'
+          message: 'Partner iPhone app waitlist (source: ' + source + ')'
         }),
         mode: 'no-cors'
       }).then(function () {
@@ -528,7 +636,7 @@
           ? 'That took too long. Check your connection and try again.'
           : 'Something went wrong. Please try again.');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Notify me at launch';
+        submitBtn.textContent = 'Notify me when it\'s on iPhone';
       });
     });
   </script>
