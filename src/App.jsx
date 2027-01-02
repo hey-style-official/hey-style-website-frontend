@@ -1427,7 +1427,7 @@ function App() {
 
                             <div className="space-y-6">
                                 {[
-                                    { icon: Mail, label: 'Email us', value: 'officialheystyle@gmail.com', href: 'mailto:officialheystyle@gmail.com' },
+                                    { icon: Mail, label: 'Email us', value: 'support@heystyle.in', href: 'mailto:support@heystyle.in' },
                                     { icon: Phone, label: 'Call us', value: '+91 75599 33301', href: 'tel:+917559933301' },
                                     { icon: MapPin, label: 'Location', value: 'Bengaluru, India', href: null },
                                 ].map((item, i) => (
